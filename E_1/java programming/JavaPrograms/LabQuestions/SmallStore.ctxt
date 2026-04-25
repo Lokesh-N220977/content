@@ -1,0 +1,7 @@
+#BlueJ class context
+comment0.target=SmallStore
+comment1.params=name\ price\ quantity
+comment1.target=Product(java.lang.String,\ double,\ int)
+comment2.params=args
+comment2.target=void\ main(java.lang.String[])
+numComments=3

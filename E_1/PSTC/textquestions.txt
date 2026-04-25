@@ -1,0 +1,180 @@
+//17th question
+#include<stdio.h>
+void main()
+{
+    int n1,n,s=0,sum=0,i,k;
+    printf("Enter a number ");
+    scanf("%d",&n);
+    n1=n;
+    while(n1!=0)
+    {
+        s++;
+        n1=n1/10;
+    }
+    n1=n;
+    while(n1!=0)
+    {
+        i=n1%10;
+        k=i;
+       for(int j=1;j<s;j++)
+       {
+            k=k*i;
+       }
+        sum+=k;
+        n1=n1/10;
+    }
+    if(sum==n)
+    {
+        printf("The given number %d is an armstrong number",n);
+    }
+    else
+        printf("The given number %d is not an armstrong number",n);
+}
+=======================================================================
+//19th question
+#include<stdio.h>
+void main()
+{
+    int a=0,b=1,c,n;
+    printf("Enter a number :");
+    scanf("%d",&n);
+    printf("%d,",a);
+    printf("%d",b);
+    for(int i=1;i<=n-2;i++)
+    {
+        c=a+b;
+        printf(",%d",c);
+        a=b;
+        b=c;
+    }
+}
+===========================================================================
+//21 th question
+#include<stdio.h>
+void main()
+{
+    int b,p,n1,n2,j;
+    printf("Enter the range :");
+    printf("\nStart from :");
+    scanf("%d",&n1);
+    printf("End at :");
+    scanf("%d",&n2);
+    printf("\nPalindrome Numbers In The Given Range Are :\n");
+    for(j=n1;j<=n2;j++)
+    {
+        b=j;
+        p=0;
+    while(b!=0)
+    {
+        int i;
+        i=b%10;
+        p=p*10+i;
+        b=b/10;
+    }
+    if(p==j)
+        printf("%d\n",j);
+    }
+
+}
+=============================================================
+//23rd question 
+#include<stdio.h>
+void main()
+{
+    int a,sum=0,c=0,n;
+    float avg;
+    do
+    {
+        printf("Enter a number :");
+        scanf("%d",&a);
+        sum+=a;
+        c++;
+        while(1)
+        {
+            printf("Press '1' to enter another number \nPress '0' to get sum and average :");
+            scanf("%d",&n);
+            if(n==1 || n==0)
+                break;
+            else
+                printf("Invalid number!Enter '1' or '0'");
+        }
+
+    }while(n==1);
+    printf("\nSum is %d",sum);
+    avg=sum/c;
+    printf("\nAverage is %.3f",avg);
+
+}
+=============================================================
+//24th question
+#include<stdio.h>
+void main()
+{
+    int n,n1,c1=0,n2,c=0;
+    printf("Enter a number :");
+    scanf("%d",&n);
+    n1=n;
+    n2=n1;
+    printf("The digits in the given number are :");
+    while(n1!=0)
+    {
+        int k;
+        k=n1%10;
+        printf("%d,",k);
+        c1++;
+        n1/=10;
+    }
+    printf("\nThere are totally  %d digits in the given number",c1);
+    n1=n;
+    for (int i=0;i<=9;i++)
+    {
+        c1=0;
+        while(n1!=0)
+        {
+           if(n1%10== i)
+                c1++;
+           n1/=10;
+        }
+        n1=n;
+        if(c1>1)
+            c++;
+    }
+    if(c!=0){
+    printf("\nThere are %d duplicates.",c);
+    printf("\nThey are :");
+    }
+    for (int i=0;i<=9;i++)
+    {
+        c1=0;
+        while(n1!=0)
+        {
+           if(n1%10== i)
+                c1++;
+           n1/=10;
+        }
+        n1=n;
+        if(c1>1)
+            printf("\n%d is duplicated %d times.",i,c1);
+    }
+}
+==================================================================
+//25th question
+#include<stdio.h>
+void main()
+{
+    int n,i;
+    printf("Enter a number :");
+    scanf("%d",&n);
+    for(i=2;i<n;i++)
+    {
+        if(n%i==0)
+            {
+                printf("The given number %d is not a prime",n);
+                break;
+            }
+    }
+    if(i==n)
+    {
+        printf("The given number %d is a prime number",n);
+    }
+}

@@ -1,0 +1,156 @@
+-- Armstrong number 
+set serveroutput on;
+   DECLARE
+       num number:=&num ;
+       temp number:= num;
+       rem number;
+       result number:=0;
+       pow number:= length(num);
+    BEGIN
+       while temp>0
+            loop
+              rem:=mod(temp,10);
+              result:=result+power(rem,pow);
+              temp:=trunc(temp/10);
+           end loop;
+ 
+      if result = num then
+              dbms_output.put_line(num || 'is Armstrong number');
+      else
+              dbms_output.put_line(num || 'is not Armstrong number');
+      end if;
+   end;
+   /
+
+-- Palindrome number
+set serveroutput on;
+DECLARE
+	num number:=&num;
+	temp number:= num;
+	rev number:=0;
+	rem number;
+BEGIN
+	while temp>0 loop
+		rem:=mod(temp,10);
+		rev:= rev*10+rem;
+		temp:=trunc(temp/10);
+	end loop;
+
+	if rev=num then
+		dbms_output.put_line(num || 'is Palindrome');
+	else
+		dbms_output.put_line(num || 'is not palindrome');
+	end if;
+END;
+/
+
+--Perfect number
+
+set serveroutput on;
+DECLARE 
+	num number:=&num;
+	s number:=0;
+BEGIN
+	for i in 1..num-1 loop
+		if mod(num,i)=0 then 
+			s:= s+i;
+		end if;
+	end loop;
+
+	if s=num then
+		dbms_output.put_line(num || 'is perfect number');
+	else
+		dbms_output.put_line(num || 'is not perfect number');
+	end if;
+END;
+/
+
+-- Sum of digits of a given number
+
+set serveroutput on;
+DECLARE
+	num number:=&num;
+	digits_sum number:=0;
+	rem number;
+BEGIN
+	while num >0 loop
+		rem:=mod(num,10);
+		digits_sum:=digits_sum+rem;
+		num:=trunc(num/10);
+	end loop;
+
+	dbms_output.put_line('Sum of digits:' || digits_sum);
+END;
+/
+
+
+-- Prime numbers in a given range
+
+set serveroutput on;
+DECLARE
+	start_num number:=&start_num;
+	end_num number:=&end_num;
+BEGIN
+	dbms_output.put_line('Prime numbers between' || start_num || 'and' || end_num || ':');
+	for num in start_num..end_num loop
+		if num>1 then
+			DECLARE 
+				is_prime Boolean:=true;
+			BEGIN
+				for i in 2..sqrt(num) loop
+					if mod(num,i)=0 then
+						is_prime:=false;
+						exit;
+					end if;
+				end loop;
+				if is_prime then 
+					dbms_output.put_line(num);
+				end if;
+			END;
+		end if;
+	end loop;
+END;
+/
+--Strong number
+
+set serveroutput on;
+DECLARE
+    num NUMBER := &num;
+    temp NUMBER := num;
+    rem NUMBER;
+    fact NUMBER;
+    sum NUMBER := 0;
+BEGIN
+    WHILE temp > 0 LOOP
+        rem := MOD(temp,10);
+        fact := 1;
+        FOR i IN 1..rem LOOP
+            fact := fact * i;
+        END LOOP;
+        sum := sum + fact;
+        temp := TRUNC(temp/10);
+    END LOOP;
+
+    IF sum = num THEN
+        DBMS_OUTPUT.PUT_LINE(num || ' is a Strong number.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(num || ' is not a Strong number.');
+    END IF;
+END;
+/
+
+--Factorial
+
+set serveroutput on;
+DECLARE
+    num NUMBER := &num;
+    fact NUMBER := 1;
+BEGIN
+    FOR i IN 1..num LOOP
+        fact := fact * i;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Factorial of ' || num || ' is ' || fact);
+END;
+/
+
+

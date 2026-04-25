@@ -1,0 +1,17 @@
+1)
+'
+create a banking application in that 
+	1)deposit
+if you deposit more than 50,000-you are not allowed to deposit
+you are not 
+
+2)withdraw
+balance is negative or balance_insufficient_execption
+
+
+2)
+read the number form the file( identify the number in file is available or not) num
+another value from user a 
+divide num/a 
+number not found exception
+io exception,arithmetic exception

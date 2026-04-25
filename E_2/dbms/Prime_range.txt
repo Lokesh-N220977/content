@@ -1,0 +1,33 @@
+CREATE OR REPLACE PROCEDURE prime_range(a IN NUMBER , b IN NUMBER)
+IS
+    i NUMBER;
+    num NUMBER;    
+BEGIN
+    num := a;
+    IF num < 2 THEN
+	num:=2;
+    END IF;      
+    LOOP
+        i := 2;
+        LOOP
+            EXIT WHEN (MOD(num, i) = 0 OR num = i);
+            i := i + 1;
+        END LOOP;
+
+        IF (num = i) THEN
+            DBMS_OUTPUT.PUT_LINE(num || ' is a prime number');
+        END IF;
+
+        num := num + 1;
+        EXIT WHEN (num > b);
+    END LOOP;
+END;
+/
+
+DECLARE
+	i NUMBER:=&start;
+	j NUMBER:=&end;
+BEGIN
+	prime_range(i,j);
+END;
+/

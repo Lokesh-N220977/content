@@ -1,0 +1,28 @@
+CREATE OR REPLACE FUNCTION perfect(n NUMBER)
+RETURN BOOLEAN
+IS
+	total NUMBER:=0;
+BEGIN
+	FOR i IN 1..(trunc(n/2)) LOOP
+		IF mod(n,i)=0 THEN 
+			total:=total+i;
+		END IF;
+	END LOOP;
+	IF total=n THEN
+		RETURN TRUE;
+	ELSE
+		RETURN FALSE;
+	END IF;
+END;
+/
+
+DECLARE
+	a NUMBER:=&a;
+BEGIN
+	IF perfect(a) THEN
+		DBMS_OUTPUT.PUT_LINE(a ||' is a Perfect Number');
+	ELSE
+		DBMS_OUTPUT.PUT_LINE(a ||' is not a Perfect Number');
+	END IF;
+END;
+/

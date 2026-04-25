@@ -1,0 +1,31 @@
+--types of lists
+DECLARE
+   -- 1. Associative Array
+   TYPE assoc_arr IS TABLE OF VARCHAR2(50) INDEX BY PLS_INTEGER;
+   a_names assoc_arr;
+
+   -- 2. Nested Table
+   TYPE nested_arr IS TABLE OF VARCHAR2(50);
+   n_names nested_arr := nested_arr();
+
+   -- 3. VARRAY
+   TYPE varray_arr IS VARRAY(5) OF VARCHAR2(50);
+   v_names varray_arr := varray_arr();
+BEGIN
+   -- Associative Array
+   a_names(1) := 'Akash';
+   a_names(2) := 'Bhavya';
+
+   -- Nested Table
+   n_names.EXTEND;
+   n_names(1) := 'Chaitanya';
+
+   -- VARRAY
+   v_names.EXTEND;
+   v_names(1) := 'Divya';
+
+   DBMS_OUTPUT.PUT_LINE('Assoc Array[1] = ' || a_names(1));
+   DBMS_OUTPUT.PUT_LINE('Nested Table[1] = ' || n_names(1));
+   DBMS_OUTPUT.PUT_LINE('VARRAY[1] = ' || v_names(1));
+END;
+/

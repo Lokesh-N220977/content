@@ -1,0 +1,74 @@
+--implicit cursors
+====================
+--insert
+BEGIN
+   INSERT INTO customers (id, name, age, address, salary)
+   VALUES (5, 'Akash', 23, 'Hyderabad', 1500);
+
+   IF SQL%FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('Row Inserted');
+   END IF;
+
+   DBMS_OUTPUT.PUT_LINE('Rows Inserted = ' || SQL%ROWCOUNT);
+END;
+/
+===============================
+--update
+BEGIN
+   UPDATE customers
+   SET salary = salary + 500
+   WHERE id = 1;
+
+   IF SQL%FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('Salary Updated');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE('No matching row found');
+   END IF;
+
+   DBMS_OUTPUT.PUT_LINE('Rows Updated = ' || SQL%ROWCOUNT);
+END;
+/
+==================================
+--delete
+BEGIN
+   DELETE FROM customers
+   WHERE id = 3;
+
+   IF SQL%FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('Row Deleted');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE('No Row Deleted');
+   END IF;
+
+   DBMS_OUTPUT.PUT_LINE('Rows Deleted = ' || SQL%ROWCOUNT);
+END;
+/
+=================================
+--select
+DECLARE
+   v_name customers.name%TYPE;
+   v_salary customers.salary%TYPE;
+BEGIN
+   SELECT name, salary INTO v_name, v_salary
+   FROM customers
+   WHERE id = 2;
+
+   IF SQL%FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('Data Found: ' || v_name || ' ' || v_salary);
+   END IF;
+
+   DBMS_OUTPUT.PUT_LINE('Rows Returned = ' || SQL%ROWCOUNT);
+END;
+/
+=========================================
+--all together
+=============================================================
+| SQL Statement | Cursor Attributes Used                    |
+| ------------- | ----------------------------------------- |
+| `INSERT`      | `%ROWCOUNT`, `%FOUND`, `%NOTFOUND`        |
+| `UPDATE`      | `%ROWCOUNT`, `%FOUND`, `%NOTFOUND`        |
+| `DELETE`      | `%ROWCOUNT`, `%FOUND`, `%NOTFOUND`        |
+| `SELECT INTO` | `%FOUND`, `%NOTFOUND`, `%ROWCOUNT`        |
+| `SQL%ISOPEN`  | **Always FALSE** for all implicit cursors |
+=============================================================
+

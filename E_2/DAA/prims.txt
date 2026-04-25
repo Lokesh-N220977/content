@@ -1,0 +1,136 @@
+import heapq
+import networkx as nx
+import matplotlib.pyplot as plt
+
+def prim_mst_verbose(graph, start):
+    """
+    graph: dict node -> list of (neighbor, weight)
+    start: starting node
+    returns: mst_edges [(u, v, w)], key dict, parent dict, total_cost
+    """
+    try:
+        print("=== Prim's Algorithm: START ===")
+        print(f"Start vertex: {start}")
+        print(f"Vertices: {list(graph.keys())}")
+        all_edges = set()
+        for u, nbrs in graph.items():
+            for v, w in nbrs:
+                if (v, u, w) not in all_edges:
+                    all_edges.add((u, v, w))
+        print("Edges (u, v, w):")
+        for u, v, w in sorted(all_edges):
+            print(f"  ({u}, {v}, {w})")
+
+        key = {v: float('inf') for v in graph}
+        parent = {v: None for v in graph}
+        key[start] = 0
+        visited = set()
+        min_heap = [(0, start)]
+
+        print("\nInitial arrays:")
+        print("  key:", {v: (key[v] if key[v] != float('inf') else "∞") for v in key})
+        print("  π  :", parent)
+
+        step = 0
+        while min_heap:
+            k, u = heapq.heappop(min_heap)
+            if u in visited:
+                continue
+            step += 1
+            print(f"\nStep {step}: Extract-Min -> u = {u} with key[{u}] = {k}")
+            visited.add(u)
+
+            for v, weight in graph[u]:
+                if v not in visited and weight < key[v]:
+                    old_key = key[v]
+                    key[v] = weight
+                    parent[v] = u
+                    heapq.heappush(min_heap, (key[v], v))
+                    old_key_str = old_key if old_key != float('inf') else "∞"
+                    print(f"  Decrease-Key: key[{v}] {old_key_str} -> {weight}, π[{v}] = {u}")
+
+        mst_edges = [(parent[v], v, key[v]) for v in graph if parent[v] is not None]
+        total_cost = sum(w for _, _, w in mst_edges)
+
+        print("\nFinal arrays:")
+        print("  key:", {v: (key[v] if key[v] != float('inf') else "∞") for v in key})
+        print("  π  :", parent)
+
+        print("\nMST edges (u, v, w):")
+        for u, v, w in mst_edges:
+            print(f"  ({u}, {v}) weight = {w}")
+        print(f"Total cost of MST = {total_cost}")
+        print("=== Prim's Algorithm: END ===\n")
+
+        return mst_edges, key, parent, total_cost
+
+    except Exception as e:
+        print("An error occurred:", e)
+        return [], {}, {}, 0
+
+def visualize_graphs(graph, mst_edges, title_left="Original Graph", title_right="Resultant MST"):
+    """
+    Draws the original graph and the MST side-by-side.
+    Also shows a combined view highlighting MST edges.
+    """
+    try:
+        # Build full graph G
+        G = nx.Graph()
+        for u in graph:
+            for v, w in graph[u]:
+                if not G.has_edge(u, v):
+                    G.add_edge(u, v, weight=w)
+
+        # Build MST graph H
+        H = nx.Graph()
+        H.add_nodes_from(G.nodes())
+        for u, v, w in mst_edges:
+            H.add_edge(u, v, weight=w)
+
+        pos = nx.spring_layout(G, seed=42)
+
+        # Figure with 1x3 subplots: Original | MST | Combined
+        fig, axes = plt.subplots(1, 3, figsize=(16, 5))
+
+        # Original graph
+        ax = axes[0]
+        ax.set_title(title_left)
+        nx.draw(G, pos, ax=ax, with_labels=True, node_color='lightblue', node_size=900, font_size=11, width=1.5, edge_color='#888')
+        nx.draw_networkx_edge_labels(G, pos, ax=ax, edge_labels=nx.get_edge_attributes(G, 'weight'), font_color='#444')
+
+        # MST graph only
+        ax = axes[1]
+        ax.set_title(title_right)
+        # Draw nodes same positions
+        nx.draw(G, pos, ax=ax, with_labels=True, node_color='lightgreen', node_size=900, font_size=11, width=0.8, edge_color='#ddd')
+        nx.draw_networkx_edges(H, pos, ax=ax, edgelist=H.edges(), edge_color='green', width=3)
+        nx.draw_networkx_edge_labels(H, pos, ax=ax, edge_labels=nx.get_edge_attributes(H, 'weight'), font_color='green')
+
+        # Combined view (original in gray, MST highlighted)
+        ax = axes[2]
+        ax.set_title("Combined (MST highlighted)")
+        nx.draw(G, pos, ax=ax, with_labels=True, node_color='white', node_size=900, font_size=11, width=1.2, edge_color='#c7c7c7')
+        nx.draw_networkx_edge_labels(G, pos, ax=ax, edge_labels=nx.get_edge_attributes(G, 'weight'), font_color='#555')
+        nx.draw_networkx_edges(G, pos, ax=ax, edgelist=[(u, v) for u, v, _ in mst_edges], edge_color='#1faa00', width=3)
+
+        plt.tight_layout()
+        plt.show()
+
+    except Exception as e:
+        print("Visualization error:", e)
+
+# -------- Sample graph from your notes --------
+graph = {
+    'a': [('b', 2), ('e', 1)],
+    'b': [('a', 2), ('c', 3), ('e', 2)],
+    'c': [('b', 3), ('d', 3)],
+    'd': [('c', 3), ('e', 3), ('f', 2)],
+    'e': [('a', 1), ('b', 2), ('d', 3), ('f', 4)],
+    'f': [('d', 2), ('e', 4)]
+}
+
+# Run Prim's algorithm with verbose output
+mst, key, parent, total_cost = prim_mst_verbose(graph, start='a')
+
+# Visualize original graph, resultant MST, and combined highlight
+visualize_graphs(graph, mst)

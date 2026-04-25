@@ -1,0 +1,32 @@
+CREATE OR REPLACE FUNCTION palindrome(n NUMBER)
+RETURN BOOLEAN
+IS
+    x NUMBER := n;
+    a NUMBER;
+    r NUMBER := 0;
+BEGIN
+    WHILE x <> 0 LOOP
+        a := MOD(x, 10);
+        r := r * 10 + a;
+        x := TRUNC(x / 10);
+    END LOOP;
+
+    IF r = n THEN
+        RETURN TRUE;
+    ELSE
+        RETURN FALSE;
+    END IF;
+END;
+/
+DECLARE
+    result BOOLEAN;
+    a INTEGER:=&a;
+BEGIN
+    result := palindrome(a);
+    IF result THEN
+        DBMS_OUTPUT.PUT_LINE('Palindrome');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Not a palindrome');
+    END IF;
+END;
+/

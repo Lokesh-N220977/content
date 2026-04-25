@@ -1,0 +1,22 @@
+CREATE OR REPLACE PROCEDURE sum_of_digits_of_given_number(n IN NUMBER,a OUT NUMBER)
+IS
+c NUMBER:=n;
+x NUMBER;
+BEGIN
+	a:=0;
+	WHILE c<>0 LOOP
+		x:=MOD(c,10);
+		a:=a+x;
+		c:=trunc(c/10);
+	END LOOP;
+END;
+/
+DECLARE
+	a NUMBER;
+	b NUMBER:=&b;
+BEGIN
+	sum_of_digits_of_given_number(b,a);
+	DBMS_OUTPUT.PUT_LINE('sum_of_digits_of_given_number '||b||' is '||a);
+END;
+/
+	

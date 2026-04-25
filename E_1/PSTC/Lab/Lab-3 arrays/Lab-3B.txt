@@ -1,0 +1,174 @@
+			Lab-3B
+1st question :
+---------------------
+#include<stdio.h>
+void main()
+{
+    int m,n,p,q,i,j;
+    printf("Enter First matrix order :");
+    printf("\n M value is :");
+    scanf("%d",&m);
+    printf("\n N value is :");
+    scanf("%d",&n);
+    printf("\nEnter Second matrix order :");
+    printf("\n P value is :");
+    scanf("%d",&p);
+    printf("\n Q value is :");
+    scanf("%d",&q);
+    int a[m][n],b[p][q],add[m][n],sub[m][n];
+    if(m==p && n==q)
+    {
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<n;j++)
+            {
+                printf("\nEnter a%d%d :",i+1,j+1);
+                scanf("%d",&a[i][j]);
+            }
+        }
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<n;j++)
+            {
+                printf("\nEnter b%d%d :",i+1,j+1);
+                scanf("%d",&b[i][j]);
+            }
+        }
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<n;j++)
+            {
+                add[i][j]=a[i][j] + b[i][j];
+                sub[i][j]=a[i][j] - b[i][j];
+            }
+        printf("The Sum of two matrices is :\n");
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<n;j++)
+            {
+                printf(" %d  ",add[i][j]);
+            }
+            printf("\n");
+        }
+        printf("The Subtraction of two matrices is :\n");
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<n;j++)
+            {
+                printf(" %d  ",sub[i][j]);
+            }
+            printf("\n");
+        }
+    }
+    else
+        printf("MxN is not equal to PxQ\nMatrix Addition and Subtraction cannot be performed");
+}
+---------------------------------------------------------------------------
+2nd question :
+-----------------------
+#include<stdio.h>
+void main()
+{
+    int m,n,p,q,i,j;
+    printf("Enter First matrix order :");
+    printf("\n M value is :");
+    scanf("%d",&m);
+    printf("\n N value is :");
+    scanf("%d",&n);
+    printf("\nEnter Second matrix order :");
+    printf("\n P value is :");
+    scanf("%d",&p);
+    printf("\n Q value is :");
+    scanf("%d",&q);
+    int a[m][n],b[p][q],mul[m][q];
+    if(n==p)
+    {
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<n;j++)
+            {
+                printf("\nEnter a%d%d :",i+1,j+1);
+                scanf("%d",&a[i][j]);
+            }
+        }
+        for(i=0;i<p;i++)
+        {
+            for(j=0;j<q;j++)
+            {
+                printf("\nEnter b%d%d :",i+1,j+1);
+                scanf("%d",&b[i][j]);
+            }
+        }
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<q;j++)
+            {
+                mul[i][j]=0;
+                for(int k=0;k<n;k++)
+                {
+                   mul[i][j]+=a[i][k]*b[k][j];
+                }
+            }
+        }
+        printf("The multiplication of two matrices is: \n");
+        for(i=0;i<m;i++)
+        {
+            for(j=0;j<q;j++)
+            {
+                printf("%d ",mul[i][j]);
+            }
+            printf("\n");
+        }
+    }
+    else
+    printf("N is not equal to P\nSo,Matrix Multiplication cannot be performed");
+}
+------------------------------------------------------------------------------------
+3rd question :
+--------------------
+#include<stdio.h>
+void main()
+{
+    int m,n;
+    printf("Enter order of the matrix :");
+    printf("\n M value is :");
+    scanf("%d",&m);
+    printf("\n N value is :");
+    scanf("%d",&n);
+    int a[m][n],b[n][m];
+    for(int i=0;i<m;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                printf("\nEnter a%d%d :",i+1,j+1);
+                scanf("%d",&a[i][j]);
+            }
+        }
+
+    for(int i=0;i<m;i++)
+    {
+        for(int j=0;j<n;j++)
+        {
+           b[j][i]=a[i][j];
+        }
+    }
+    printf("\nThe given matrix is :\n");
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<m;j++)
+        {
+           printf("%d  ",a[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\nThe transpose of the given matrix is :\n");
+
+     for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<m;j++)
+        {
+           printf("%d  ",b[i][j]);
+        }
+        printf("\n");
+    }
+}
